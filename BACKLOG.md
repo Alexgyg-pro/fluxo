@@ -29,9 +29,9 @@
 **Contexte :** Relevé à la lecture du code en documentant le changement d'année : `AchatsRepository.Modifier` cherche l'opération dans le fichier de l'année de la **nouvelle** date (limite héritée d'alxBudget). Elle n'y est pas, et l'exception levée n'est pas interceptée.
 
 **Conditions de réussite :**
-- [ ] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
-- [ ] Couvert par un test automatisé.
-- [ ] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
+- [x] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
+- [x] Couvert par un test automatisé.
+- [x] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
 - [ ] Testé par le PO dans l'application.
 
 ---

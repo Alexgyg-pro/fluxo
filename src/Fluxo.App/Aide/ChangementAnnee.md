@@ -22,7 +22,7 @@ Chaque année a ses propres fichiers, créés automatiquement quand vous en avez
 
 Les fichiers des années précédentes sont conservés tels quels. Vos groupes et postes sont communs à toutes les années.
 
-Une opération est toujours rangée dans l'année de sa **date**, même si vous en affichez une autre : elle n'apparaît alors qu'en passant sur son année.
+Une opération est toujours rangée dans l'année de sa **date**, même si vous en affichez une autre : elle n'apparaît alors qu'en passant sur son année. Cela vaut aussi quand vous corrigez la date d'une opération existante : elle est déplacée vers sa nouvelle année.
 
 ## Les soldes
 
@@ -34,7 +34,6 @@ La projection ne s'appuie que sur les saisies de l'année affichée. En janvier,
 
 Les soldes d'épargne et de Tickets Restaurant restent cumulés sur toutes les années.
 
-## Les précautions à prendre
+## La précaution à prendre
 
 - **Achats de fin décembre débités en janvier** : contrôlez-les depuis décembre de l'année précédente, avec le relevé qui contient leur débit. Sur janvier de la nouvelle année, ces mêmes lignes restent proposées **à saisir** : ne les ajoutez pas, vous les compteriez deux fois.
-- **Changer l'année d'une opération existante** : ne modifiez pas sa date vers une autre année, l'application ne le gère pas et se fermerait sur une erreur. Supprimez l'opération, puis saisissez-la de nouveau à la bonne date.
