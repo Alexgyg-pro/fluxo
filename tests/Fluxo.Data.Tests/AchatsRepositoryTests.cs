@@ -90,4 +90,15 @@ public sealed class AchatsRepositoryTests : IDisposable
         Assert.Equal(30.01m, relu.MontantAchat);
         Assert.Equal("Courses", relu.Etiquette);
     }
+
+    [Fact]
+    public void Modifier_deplace_l_achat_quand_la_date_change_d_annee()
+    {
+        var achat = _achatsRepository.Ajouter(Depense(30m, new DateOnly(2026, 12, 31)));
+
+        _achatsRepository.Modifier(2026, achat.Id, Depense(30m, new DateOnly(2027, 1, 2)));
+
+        Assert.Empty(_achatsRepository.ListerAchats(2026));
+        Assert.Equal(achat.Id, Assert.Single(_achatsRepository.ListerAchats(2027)).Id);
+    }
 }

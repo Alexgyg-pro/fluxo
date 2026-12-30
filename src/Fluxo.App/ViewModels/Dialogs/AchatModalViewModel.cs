@@ -292,7 +292,7 @@ public sealed class AchatModalViewModel : ModalViewModelBase
 
         if (_achatExistant is not null)
         {
-            _achatsRepository.Modifier(_achatExistant.Id, input);
+            _achatsRepository.Modifier(_achatExistant.DateAchat.Year, _achatExistant.Id, input);
         }
         else
         {

@@ -62,18 +62,17 @@ public sealed partial class AchatsRepository(DataPathProvider chemins, JsonFileS
     }
 
     /// <summary>
-    /// Reproduit fidèlement le comportement d'alxBudget : la recherche de l'achat à modifier
-    /// se fait dans le fichier de l'année du <b>nouveau</b> dateAchat, pas l'ancien — si l'édition
-    /// change l'année, l'achat doit déjà avoir été déplacé au préalable (limite connue, reprise telle quelle).
+    /// Modifie un achat rangé dans le fichier de <paramref name="anneeOrigine"/>. Si la
+    /// nouvelle date change d'année, l'achat est déplacé dans le fichier de cette année
+    /// (US-016 — alxBudget ne le gérait pas).
     /// </summary>
-    public Achat Modifier(Guid id, AchatInput input)
+    public Achat Modifier(int anneeOrigine, Guid id, AchatInput input)
     {
-        var annee = input.DateAchat.Year;
-        var achats = ListerAchats(annee);
+        var achats = ListerAchats(anneeOrigine);
         var index = achats.FindIndex(a => a.Id == id);
         if (index < 0)
         {
-            throw new KeyNotFoundException($"Achat {id} introuvable dans achats-{annee}.jsonl.");
+            throw new KeyNotFoundException($"Achat {id} introuvable dans achats-{anneeOrigine}.jsonl.");
         }
 
         var existant = achats[index];
@@ -92,8 +91,23 @@ public sealed partial class AchatsRepository(DataPathProvider chemins, JsonFileS
             ExclureProjection = input.ExclureProjection,
         };
 
-        achats[index] = modifie;
-        store.SaveJsonlAtomic(Chemin(annee), achats);
+        var annee = input.DateAchat.Year;
+        if (annee == anneeOrigine)
+        {
+            achats[index] = modifie;
+            store.SaveJsonlAtomic(Chemin(annee), achats);
+        }
+        else
+        {
+            // Écrit d'abord à destination, puis retire de l'origine : une interruption
+            // entre les deux laisse un doublon visible plutôt qu'une opération perdue.
+            var achatsDestination = ListerAchats(annee);
+            achatsDestination.Add(modifie);
+            store.SaveJsonlAtomic(Chemin(annee), achatsDestination);
+
+            achats.RemoveAt(index);
+            store.SaveJsonlAtomic(Chemin(anneeOrigine), achats);
+        }
 
         return modifie;
     }

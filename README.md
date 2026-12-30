@@ -33,16 +33,23 @@ validation explicite à l'usage.
 
 ## Développeur
 
-Créer la version de prod dans `publish\` :
+Créer la version de prod dans `publish\` (un seul `Fluxo.exe` 64 bits avec le
+runtime .NET intégré, plus `README.txt`) :
 
 ```powershell
-dotnet publish src\Fluxo.App\Fluxo.App.csproj -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+dotnet publish src\Fluxo.App\Fluxo.App.csproj -p:PublishProfile=win-x64
 ```
 
-Copier `publish\` vers Programmes (x86) (terminal en administrateur — clic
-droit → "Exécuter en tant qu'administrateur", et vérifier que l'appli est
-fermée avant) :
+Les réglages sont dans
+`src\Fluxo.App\Properties\PublishProfiles\win-x64.pubxml`. La publication ne
+vide pas `publish\` : le supprimer avant pour ne pas garder d'anciens fichiers.
 
-```powershell
+Copier `publish\` vers Programmes (x86) (terminal `cmd` en administrateur — clic
+droit → "Exécuter en tant qu'administrateur", et vérifier que l'appli est
+fermée avant). La première commande vide le dossier d'installation, les données
+de `%LOCALAPPDATA%\Fluxo\` ne sont pas touchées :
+
+```bat
+del /Q "C:\Program Files (x86)\Fluxo\*"
 xcopy "publish\*" "C:\Program Files (x86)\Fluxo\" /Y /E
 ```

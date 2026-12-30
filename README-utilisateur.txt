@@ -16,16 +16,15 @@ ancienne du même auteur, pour le même besoin.
 
 INSTALLATION
 ------------
-1. Dézippez ce dossier où vous voulez (Bureau, Documents...). Gardez
-   tous les fichiers ensemble dans le même dossier, ne déplacez pas
-   Fluxo.exe tout seul.
+1. Placez Fluxo.exe où vous voulez (Bureau, Documents...). Il se suffit
+   à lui-même : aucun autre fichier n'est nécessaire à côté.
 2. Double-cliquez sur Fluxo.exe pour lancer l'application. Aucune
    installation supplémentaire n'est nécessaire.
 3. (Facultatif) Clic droit sur Fluxo.exe puis "Créer un raccourci", et
    placez ce raccourci sur votre Bureau ou épinglez-le à votre barre des
    tâches pour y accéder plus vite.
 
-Pour désinstaller : supprimez simplement ce dossier. Vos données sont
+Pour désinstaller : supprimez simplement Fluxo.exe et ce fichier. Vos données sont
 stockées ailleurs (voir plus bas), elles ne sont pas effacées avec.
 
 
