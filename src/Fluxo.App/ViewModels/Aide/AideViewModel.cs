@@ -23,6 +23,7 @@ public sealed class AideViewModel : ObservableObject
         new("Valider un mois", "ValiderUnMois.md"),
         new("Gérer vos postes", "GererVosPostes.md"),
         new("Onglet Budget", "Budget.md"),
+        new("Changement d'année", "ChangementAnnee.md"),
         new("Vos données", "VosDonnees.md"),
     ];
 
