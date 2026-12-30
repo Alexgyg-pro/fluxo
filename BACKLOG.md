@@ -14,9 +14,9 @@
 **Contexte :** La version installée constatée le 30/12/2026 était un exe accompagné d'une vingtaine de fichiers et dépendait du runtime .NET 8 de la machine. La commande de publication à recopier depuis le `README.md` n'intégrait pas les DLL natives de WPF. Les réglages sont désormais enregistrés dans un profil de publication (`Properties/PublishProfiles/win-x64.pubxml`).
 
 **Conditions de réussite :**
-- [ ] La publication produit seulement `Fluxo.exe` et `README.txt`.
-- [ ] `README.md` et `README-utilisateur.txt` à jour.
-- [ ] `publish\Fluxo.exe` testé par le PO.
+- [x] La publication produit seulement `Fluxo.exe` et `README.txt`.
+- [x] `README.md` et `README-utilisateur.txt` à jour.
+- [x] `publish\Fluxo.exe` testé par le PO.
 - [ ] Version installée remplacée (ancien dossier vidé avant copie).
 
 ---
