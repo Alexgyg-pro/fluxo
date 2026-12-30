@@ -14,10 +14,10 @@
 **Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
 
 **Conditions de réussite :**
-- [ ] Les 5 projets ciblent .NET 10, dépendances vérifiées.
-- [ ] Compilation et tests automatisés au vert.
+- [x] Les 5 projets ciblent .NET 10, dépendances vérifiées.
+- [x] Compilation et tests automatisés au vert.
 - [ ] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
-- [ ] `README.md` à jour.
+- [x] `README.md` à jour.
 - [ ] Saisie et import d'un relevé testés par le PO.
 
 ---

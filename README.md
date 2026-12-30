@@ -1,6 +1,6 @@
 # Fluxo
 
-Application de bureau Windows (WPF/.NET 8) de gestion de budget personnel.
+Application de bureau Windows (WPF/.NET 10) de gestion de budget personnel.
 
 Fluxo s'appelait à l'origine **alxBudgetDesktop** : le port desktop d'alxBudget,
 une application web (Node/Express + React/TypeScript) plus ancienne du même
