@@ -7,6 +7,35 @@
 
 ## En cours
 
+### US-017 — Migrer Fluxo vers .NET 10
+**En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
+**afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
+
+**Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
+
+**Conditions de réussite :**
+- [ ] Les 5 projets ciblent .NET 10, dépendances vérifiées.
+- [ ] Compilation et tests automatisés au vert.
+- [ ] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
+- [ ] `README.md` à jour.
+- [ ] Saisie et import d'un relevé testés par le PO.
+
+---
+
+### US-016 — Modifier l'année d'une opération sans plantage
+**En tant qu'**utilisateur, **je veux** pouvoir corriger la date d'une opération, y compris vers une autre année
+**afin de** ne pas avoir à la supprimer puis la ressaisir, ni risquer une fermeture de l'application.
+
+**Contexte :** Relevé à la lecture du code en documentant le changement d'année : `AchatsRepository.Modifier` cherche l'opération dans le fichier de l'année de la **nouvelle** date (limite héritée d'alxBudget). Elle n'y est pas, et l'exception levée n'est pas interceptée.
+
+**Conditions de réussite :**
+- [x] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
+- [x] Couvert par un test automatisé.
+- [x] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
+- [x] Testé par le PO dans l'application.
+
+---
+
 ### US-014 — Solde cumulé (Épargne/Tickets Restaurant) sur l'année en cours uniquement
 **En tant qu'**utilisateur, **je veux** que les soldes d'épargne et de tickets restaurant affichés dans l'onglet Budget ne portent que sur l'année en cours
 **afin de** avoir une vision plus directement utile, plutôt qu'un cumul sur tout l'historique.
