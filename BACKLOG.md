@@ -7,49 +7,6 @@
 
 ## En cours
 
-### US-018 — Publier Fluxo en un seul exécutable
-**En tant qu'**utilisateur, **je veux** que la version installée tienne dans un seul fichier `Fluxo.exe` en 64 bits
-**afin de** avoir un dossier propre, qui ne dépend pas d'un .NET installé sur la machine.
-
-**Contexte :** La version installée constatée le 30/12/2026 était un exe accompagné d'une vingtaine de fichiers et dépendait du runtime .NET 8 de la machine. La commande de publication à recopier depuis le `README.md` n'intégrait pas les DLL natives de WPF. Les réglages sont désormais enregistrés dans un profil de publication (`Properties/PublishProfiles/win-x64.pubxml`).
-
-**Conditions de réussite :**
-- [x] La publication produit seulement `Fluxo.exe` et `README.txt`.
-- [x] `README.md` et `README-utilisateur.txt` à jour.
-- [x] `publish\Fluxo.exe` testé par le PO.
-- [ ] Version installée remplacée (ancien dossier vidé avant copie).
-
----
-
-### US-017 — Migrer Fluxo vers .NET 10
-**En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
-**afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
-
-**Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
-
-**Conditions de réussite :**
-- [ ] Les 5 projets ciblent .NET 10, dépendances vérifiées.
-- [ ] Compilation et tests automatisés au vert.
-- [ ] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
-- [ ] `README.md` à jour.
-- [ ] Saisie et import d'un relevé testés par le PO.
-
----
-
-### US-016 — Modifier l'année d'une opération sans plantage
-**En tant qu'**utilisateur, **je veux** pouvoir corriger la date d'une opération, y compris vers une autre année
-**afin de** ne pas avoir à la supprimer puis la ressaisir, ni risquer une fermeture de l'application.
-
-**Contexte :** Relevé à la lecture du code en documentant le changement d'année : `AchatsRepository.Modifier` cherche l'opération dans le fichier de l'année de la **nouvelle** date (limite héritée d'alxBudget). Elle n'y est pas, et l'exception levée n'est pas interceptée.
-
-**Conditions de réussite :**
-- [x] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
-- [x] Couvert par un test automatisé.
-- [x] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
-- [x] Testé par le PO dans l'application.
-
----
-
 ### US-014 — Solde cumulé (Épargne/Tickets Restaurant) sur l'année en cours uniquement
 **En tant qu'**utilisateur, **je veux** que les soldes d'épargne et de tickets restaurant affichés dans l'onglet Budget ne portent que sur l'année en cours
 **afin de** avoir une vision plus directement utile, plutôt qu'un cumul sur tout l'historique.
@@ -238,6 +195,49 @@ recalcule `EstOrpheline` pour chaque achat à chaque passage, au lieu de ne jama
 ---
 
 ## Terminé
+
+### US-017 — Migrer Fluxo vers .NET 10
+**En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
+**afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
+
+**Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
+
+**Conditions de réussite :**
+- [x] Les 5 projets ciblent .NET 10, dépendances vérifiées.
+- [x] Compilation et tests automatisés au vert.
+- [x] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
+- [x] `README.md` à jour.
+- [x] Saisie et import d'un relevé testés par le PO.
+
+**Livré le :** 2026-12-30.
+
+### US-018 — Publier Fluxo en un seul exécutable
+**En tant qu'**utilisateur, **je veux** que la version installée tienne dans un seul fichier `Fluxo.exe` en 64 bits
+**afin de** avoir un dossier propre, qui ne dépend pas d'un .NET installé sur la machine.
+
+**Contexte :** La version installée constatée le 30/12/2026 était un exe accompagné d'une vingtaine de fichiers et dépendait du runtime .NET 8 de la machine. La commande de publication à recopier depuis le `README.md` n'intégrait pas les DLL natives de WPF. Les réglages sont désormais enregistrés dans un profil de publication (`Properties/PublishProfiles/win-x64.pubxml`).
+
+**Conditions de réussite :**
+- [x] La publication produit seulement `Fluxo.exe` et `README.txt`.
+- [x] `README.md` et `README-utilisateur.txt` à jour.
+- [x] `publish\Fluxo.exe` testé par le PO.
+- [x] Version installée remplacée (ancien dossier vidé avant copie).
+
+**Livré le :** 2026-12-30.
+
+### US-016 — Modifier l'année d'une opération sans plantage
+**En tant qu'**utilisateur, **je veux** pouvoir corriger la date d'une opération, y compris vers une autre année
+**afin de** ne pas avoir à la supprimer puis la ressaisir, ni risquer une fermeture de l'application.
+
+**Contexte :** Relevé à la lecture du code en documentant le changement d'année : `AchatsRepository.Modifier` cherche l'opération dans le fichier de l'année de la **nouvelle** date (limite héritée d'alxBudget). Elle n'y est pas, et l'exception levée n'est pas interceptée.
+
+**Conditions de réussite :**
+- [x] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
+- [x] Couvert par un test automatisé.
+- [x] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
+- [x] Testé par le PO dans l'application.
+
+**Livré le :** 2026-12-30.
 
 ### US-015 — Inclure le prompt d'extraction de relevé dans l'aide elle-même
 **En tant qu'**utilisateur, **je veux** que le prompt standardisé d'extraction de relevé (PDF → xlsx) soit lisible directement depuis l'aide en ligne
