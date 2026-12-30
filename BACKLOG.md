@@ -7,21 +7,6 @@
 
 ## En cours
 
-### US-017 — Migrer Fluxo vers .NET 10
-**En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
-**afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
-
-**Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
-
-**Conditions de réussite :**
-- [x] Les 5 projets ciblent .NET 10, dépendances vérifiées.
-- [x] Compilation et tests automatisés au vert.
-- [ ] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
-- [x] `README.md` à jour.
-- [x] Saisie et import d'un relevé testés par le PO.
-
----
-
 ### US-014 — Solde cumulé (Épargne/Tickets Restaurant) sur l'année en cours uniquement
 **En tant qu'**utilisateur, **je veux** que les soldes d'épargne et de tickets restaurant affichés dans l'onglet Budget ne portent que sur l'année en cours
 **afin de** avoir une vision plus directement utile, plutôt qu'un cumul sur tout l'historique.
@@ -210,6 +195,21 @@ recalcule `EstOrpheline` pour chaque achat à chaque passage, au lieu de ne jama
 ---
 
 ## Terminé
+
+### US-017 — Migrer Fluxo vers .NET 10
+**En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
+**afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
+
+**Contexte :** .NET 8 n'est plus maintenu par Microsoft depuis novembre 2026. Le SDK 10, installé pour une autre application, est celui que prend la commande `dotnet` : `dotnet run` réclame alors le runtime 8. En attendant, appeler le SDK 8 par son chemin complet.
+
+**Conditions de réussite :**
+- [x] Les 5 projets ciblent .NET 10, dépendances vérifiées.
+- [x] Compilation et tests automatisés au vert.
+- [x] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
+- [x] `README.md` à jour.
+- [x] Saisie et import d'un relevé testés par le PO.
+
+**Livré le :** 2026-12-30.
 
 ### US-018 — Publier Fluxo en un seul exécutable
 **En tant qu'**utilisateur, **je veux** que la version installée tienne dans un seul fichier `Fluxo.exe` en 64 bits
