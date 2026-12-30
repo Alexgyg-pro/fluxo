@@ -7,6 +7,20 @@
 
 ## En cours
 
+### US-018 — Publier Fluxo en un seul exécutable
+**En tant qu'**utilisateur, **je veux** que la version installée tienne dans un seul fichier `Fluxo.exe` en 64 bits
+**afin de** avoir un dossier propre, qui ne dépend pas d'un .NET installé sur la machine.
+
+**Contexte :** La version installée constatée le 30/12/2026 était un exe accompagné d'une vingtaine de fichiers et dépendait du runtime .NET 8 de la machine. La commande de publication à recopier depuis le `README.md` n'intégrait pas les DLL natives de WPF. Les réglages sont désormais enregistrés dans un profil de publication (`Properties/PublishProfiles/win-x64.pubxml`).
+
+**Conditions de réussite :**
+- [x] La publication produit seulement `Fluxo.exe` et `README.txt`.
+- [x] `README.md` et `README-utilisateur.txt` à jour.
+- [x] `publish\Fluxo.exe` testé par le PO.
+- [ ] Version installée remplacée (ancien dossier vidé avant copie).
+
+---
+
 ### US-017 — Migrer Fluxo vers .NET 10
 **En tant qu'**utilisateur, **je veux** que Fluxo fonctionne sur .NET 10
 **afin de** rester sur une version maintenue et de n'avoir qu'un seul SDK à utiliser pour ce projet.
