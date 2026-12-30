@@ -32,7 +32,7 @@
 - [x] L'opération est déplacée dans le fichier de la nouvelle année, sans perte ni doublon.
 - [x] Couvert par un test automatisé.
 - [x] La précaution correspondante est retirée de l'aide (thème "Changement d'année").
-- [ ] Testé par le PO dans l'application.
+- [x] Testé par le PO dans l'application.
 
 ---
 
