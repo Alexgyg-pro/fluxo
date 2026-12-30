@@ -18,7 +18,7 @@
 - [x] Compilation et tests automatisés au vert.
 - [ ] `dotnet run` fonctionne avec la commande simple (vérifier l'effet de la variable `DOTNET_ROOT`, qui pointe vers le dossier du SDK 8).
 - [x] `README.md` à jour.
-- [ ] Saisie et import d'un relevé testés par le PO.
+- [x] Saisie et import d'un relevé testés par le PO.
 
 ---
 
